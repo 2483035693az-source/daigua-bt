@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>呆瓜 BT 下载器 · 国内直连免安装版</title>
+<meta name="description" content="简单、友好、可爱的开源 BT / 磁力下载器，专为国内网络与新手打造：开箱即用、物理网卡直连不走梯子、打游戏模式上传限速 50KB/s、自动只下正片视频。" />
+<style>
+  :root {
+    --bg: #FFF9F3;
+    --card: #FFFFFF;
+    --pink: #FF7FA9;
+    --pink-deep: #FF5D92;
+    --pink-soft: #FFEAF1;
+    --mint: #4ECDC4;
+    --mint-soft: #E5FAF8;
+    --butter: #FFB84D;
+    --butter-soft: #FFF4E0;
+    --sky: #70A1FF;
+    --sky-soft: #EAF1FF;
+    --text: #4A3B38;
+    --muted: #8E7B77;
+    --border: #F4E4DA;
+    --shadow: 0 12px 32px rgba(255, 130, 165, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    background: radial-gradient(circle at top right, #FFEFF5 0%, var(--bg) 48%, #F2FAFF 100%);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0 12px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 700; }
+  .nav-links a { color: var(--muted); text-decoration: none; transition: 0.15s; }
+  .nav-links a:hover { color: var(--pink-deep); }
+
+  /* Hero */
+  .hero {
+    background: var(--card); border: 2px solid var(--border); border-radius: 32px;
+    padding: 44px 36px; margin-top: 10px; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--mint-soft); color: #167E77; border: 1px solid #BFEFEA;
+    font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .hero h1 { font-size: 36px; line-height: 1.22; font-weight: 900; margin-bottom: 14px; }
+  .hero h1 span { color: var(--pink-deep); }
+  .hero p { font-size: 15.5px; color: var(--muted); margin-bottom: 24px; }
+
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 24px; border-radius: 18px; font-size: 15px; font-weight: 800;
+    text-decoration: none; cursor: pointer; transition: all 0.18s ease; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #FF7EA9 0%, #FF5C8D 100%);
+    color: #FFFFFF; box-shadow: 0 8px 20px rgba(255, 92, 141, 0.30);
+  }
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  .btn-soft {
+    background: #FFF4EC; color: #7C584C; border: 1.5px solid #F4DCC9;
+  }
+  .btn-soft:hover { background: #FFE8D8; transform: translateY(-2px); }
+
+  .meta-line {
+    margin-top: 14px; font-size: 12.5px; color: var(--muted);
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .hero-art {
+    background: linear-gradient(145deg, #FFE8F1 0%, #FFF5E2 100%);
+    border-radius: 28px; padding: 28px; text-align: center;
+    border: 2px dashed #FFD2E2;
+  }
+  .mascot {
+    animation: floaty 3.2s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  .art-caption { margin-top: 10px; font-size: 13px; font-weight: 700; color: #C25E82; }
+
+  /* Sections */
+  .section { margin-top: 46px; }
+  .section-title { text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+  .section-desc { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feat-card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 24px;
+    padding: 22px; box-shadow: 0 6px 20px rgba(120, 90, 80, 0.05);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .feat-card:hover { transform: translateY(-3px); border-color: #FFD0E0; }
+  .feat-icon {
+    width: 44px; height: 44px; border-radius: 14px; display: flex;
+    align-items: center; justify-content: center; font-size: 22px; margin-bottom: 12px;
+  }
+  .i-pink { background: var(--pink-soft); }
+  .i-mint { background: var(--mint-soft); }
+  .i-butter { background: var(--butter-soft); }
+  .i-sky { background: var(--sky-soft); }
+  .feat-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .feat-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* Steps */
+  .steps-card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 26px;
+    padding: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .step-item { text-align: center; padding: 10px; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%; margin: 0 auto 10px;
+    background: var(--pink-soft); color: var(--pink-deep); font-weight: 900;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .step-item h4 { font-size: 15px; margin-bottom: 5px; }
+  .step-item p { font-size: 13px; color: var(--muted); }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--card); border: 2px solid var(--border); border-radius: 20px;
+    padding: 18px 22px;
+  }
+  .faq-item h4 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+  .faq-item p { font-size: 13.5px; color: var(--muted); }
+
+  /* Footer */
+  .footer {
+    margin: 48px 0 32px; text-align: center; font-size: 13px; color: var(--muted);
+  }
+  .footer a { color: #D45D86; text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding: 30px 22px; text-align: center; }
+    .cta-row, .meta-line { justify-content: center; }
+    .grid-3, .steps-card { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="nav-brand">🍡 呆瓜 BT 下载器</div>
+      <div class="nav-links">
+        <a href="#features">亮点</a>
+        <a href="#steps">怎么用</a>
+        <a href="#faq">常见问题</a>
+        <a href="#download">下载</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="download">
+      <div>
+        <div class="pill">✨ 开源纯净 · Windows 免安装版</div>
+        <h1>打开就能用的<br/><span>呆瓜 BT 下载器</span></h1>
+        <p>
+          专为国内网络和新手打造的可爱 BT / 磁力下载工具。不用研究 DHT、Tracker、端口转发或代理分流，粘贴链接就能下，还不抢你打游戏的网速。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/2483035693az-source/daigua-bt/releases/download/v1.0.0/daigua-bt-windows-x64.zip">
+            ⬇️ 下载 Windows 免安装版
+          </a>
+          <a class="btn btn-soft" href="https://github.com/2483035693az-source/daigua-bt/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            📦 发布页 / 历史版本
+          </a>
+        </div>
+        <div class="meta-line">
+          <span>📦 版本：v1.0.0</span>
+          <span>💾 大小：22.5 MB</span>
+          <span>🖥️ 系统：Windows 10 / 11 (64位)</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="mascot">
+          <svg width="136" height="136" viewBox="0 0 64 64" fill="none">
+            <ellipse cx="18" cy="18" rx="7" ry="8" fill="#FFD1E0" stroke="#4A3B38" stroke-width="2.5"/>
+            <ellipse cx="46" cy="18" rx="7" ry="8" fill="#FFD1E0" stroke="#4A3B38" stroke-width="2.5"/>
+            <rect x="10" y="16" width="44" height="38" rx="19" fill="#FFFDFB" stroke="#4A3B38" stroke-width="2.5"/>
+            <circle cx="23" cy="34" r="3" fill="#4A3B38"/>
+            <circle cx="41" cy="34" r="3" fill="#4A3B38"/>
+            <circle cx="22" cy="33" r="1" fill="#FFFFFF"/>
+            <circle cx="40" cy="33" r="1" fill="#FFFFFF"/>
+            <ellipse cx="18" cy="39" rx="4" ry="2.2" fill="#FFA8C5"/>
+            <ellipse cx="46" cy="39" rx="4" ry="2.2" fill="#FFA8C5"/>
+            <path d="M28 39 Q32 43 36 39" stroke="#4A3B38" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M32 10 L35 16 L29 16 Z" fill="#FFB84D" stroke="#4A3B38" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="art-caption">「小呆瓜已经帮你配好一切啦~」</div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <h2 class="section-title">为什么适合新手？</h2>
+      <p class="section-desc">把传统 BT 软件里让人头大的设置全藏起来，默认就给你调到最舒服的状态</p>
+      <div class="grid-3">
+        <div class="feat-card">
+          <div class="feat-icon i-mint">⚡</div>
+          <h3>国内直连找节点加速</h3>
+          <p>内置公共 Tracker 并自动从国内镜像更新加速节点，多线程并发拉取节点，告别永远卡在 0% 元数据。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon i-pink">🛡️</div>
+          <h3>绝不偷跑梯子流量</h3>
+          <p>底层禁用代理，检测到虚拟网卡时自动锁定物理网卡直连，再也不用担心 BT 下载把代理流量烧光。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon i-butter">🎮</div>
+          <h3>打游戏模式（默认开启）</h3>
+          <p>默认全局上传限速 50 KB/s，保护联机游戏延迟不飙 Ping；睡前一键切回「挂机全速做种」帮别人提速。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon i-sky">🎬</div>
+          <h3>自动只下正片视频</h3>
+          <p>拿到种子信息后自动识别最大的主视频文件，跳过广告小视频和 .txt 垃圾文件，干净又省硬盘。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon i-pink">🍡</div>
+          <h3>全程大白话状态提示</h3>
+          <p>没有晦涩术语，只有“正在联系小伙伴…”、“全力搬运视频中~”，还能一键粘贴剪贴板或拖入种子文件。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon i-mint">🔒</div>
+          <h3>纯净免安装、零个人痕迹</h3>
+          <p>解压即用无需装 Python。每个人的配置与任务仅存在各自电脑本地，不收集任何账号与隐私数据。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="section" id="steps">
+      <h2 class="section-title">3 步就能开始下载</h2>
+      <p class="section-desc">真的不需要任何教程</p>
+      <div class="steps-card">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h4>下载并解压</h4>
+          <p>下载 <code>Windows免安装版.zip</code> 后完整解压到一个文件夹。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h4>双击打开软件</h4>
+          <p>双击里面的 <code>呆瓜BT下载器.exe</code> 就能看到可爱主界面。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h4>粘贴磁力开始下</h4>
+          <p>点「📋 粘贴」→「✨ 开始下载」，完成后点「🎬 打开视频」即可观看。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <h2 class="section-title">常见问题</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>Windows 弹出“已保护你的电脑”怎么办？</h4>
+          <p>因为是个人开源打包的小工具，没有购买昂贵的商业代码签名证书。点击提示框里的「更多信息」→「仍要运行」即可。</p>
+        </div>
+        <div class="faq-item">
+          <h4>如果开了梯子 / 代理，下载会走梯子吗？</h4>
+          <p>不会。软件默认禁用代理并优先直连物理网卡；如果你同时开启了代理软件的 TUN 全局虚拟网卡，也可以在代理规则里顺手把 <code>呆瓜BT下载器.exe</code> 设为直连（DIRECT）。</p>
+        </div>
+        <div class="faq-item">
+          <h4>下载的文件存放在哪里？</h4>
+          <p>默认保存在你电脑的 <code>下载\呆瓜BT下载</code> 文件夹里，点击软件顶部右上角的路径即可随时更换。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>🍡 呆瓜 BT 下载器 · 基于 Python / libtorrent / pywebview 构建 · 开源免费分享</p>
+      <p style="margin-top:6px;">请仅用于下载合法合规的开源、公共或你拥有版权的资源。</p>
+    </footer>
+  </div>
+</body>
+</html>
